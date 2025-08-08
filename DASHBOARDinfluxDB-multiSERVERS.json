@@ -1,0 +1,6329 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_TELEGRAF_ILO",
+      "label": "Telegraf ILO",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "influxdb",
+      "pluginName": "influxdb"
+    }
+  ],
+  "__elements": [],
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "8.4.4"
+    },
+    {
+      "type": "datasource",
+      "id": "influxdb",
+      "name": "influxdb",
+      "version": "1.0.0"
+    },
+    {
+      "type": "panel",
+      "id": "stat",
+      "name": "Stat",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "text",
+      "name": "Text",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "timeseries",
+      "name": "Time series",
+      "version": ""
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "datasource",
+          "uid": "grafana"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": {
+          "limit": 100,
+          "matchAny": false,
+          "tags": [],
+          "type": "dashboard"
+        },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 13968,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "grafana"
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 10,
+      "title": "Overview",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "transparent",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Uptime"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "timeticks"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "License State"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "none"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "iloAdvanced"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "iloLight"
+                      },
+                      "4": {
+                        "index": 3,
+                        "text": "iloAdvancedBlade"
+                      },
+                      "5": {
+                        "index": 4,
+                        "text": "iloStandard"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 0,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "none",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "text": {
+          "titleSize": 18,
+          "valueSize": 20
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_uptime{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"uptime\") AS \"uptime\", last(\"product_name\") AS \"product_name\", last(\"rom_version\") AS \"rom_version\", last(\"server_name\") AS \"server_name\", last(\"firmware_version\") AS \"firmware_version\", last(\"sm2_nic_ip_address\") AS \"sm2_nic_ip_address\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ ",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "si_product_name"
+                ],
+                "type": "field"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "sys_name"
+                ],
+                "type": "field"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "sm2_nic_ip_address"
+                ],
+                "type": "field"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "sys_uptime"
+                ],
+                "type": "field"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "System_ROM"
+                ],
+                "type": "field"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "License_Active"
+                ],
+                "type": "field"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "iLO_firmware_version"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_license{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "hide": false,
+          "query": "SELECT last(\"license\") AS \"license\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h ",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table"
+        }
+      ],
+      "title": "System Information",
+        "transformations": [
+          {
+            "id": "merge",
+            "options": {}
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Time": true,
+                "__name__": true,
+                "agent_host": true
+              },
+              "renameByName": {
+                "uptime": "Uptime",
+                "product_name": "Product Name",
+                "rom_version": "System ROM Version",
+                "server_name": "Server Name",
+                "firmware_version": "iLO Firmware",
+                "sm2_nic_ip_address": "IP Address",
+                "license": "License State"
+              }
+            }
+          }
+        ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "transparent",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "iLO Health"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "index": 0,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Server Power"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "UNKNOWN"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "OFF"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "ON"
+                      },
+                      "4": {
+                        "index": 3,
+                        "text": "Insufficient Power / Power On Denied"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#7a7a7a",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 3
+                    },
+                    {
+                      "color": "dark-orange",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ambient"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "celsius"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green",
+                      "value": null
+                    },
+                    {
+                      "color": "semi-dark-yellow",
+                      "value": 28
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 30
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 18,
+          "valueSize": 20
+        },
+        "textMode": "value_and_name"
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "alias": "iLO Health",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_self_test_errors{agent_host=\"172.30.25.1\"}",
+          "format": "time_series",
+          "groupBy": [],
+          "legendFormat": "iLO Health",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"self_test_errors\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "ilo_self_test_errors"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Server Power",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_server_power_state{agent_host=\"172.30.25.1\"}",
+          "format": "time_series",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Server Power",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"server_power_state\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "ilo_server_power_state"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Ambient",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_ambient_temp_sensor_celsius{agent_host=\"172.30.25.1\"}",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Ambient",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"ambient_temp_sensor_celsius\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "he_temp_sensor_celsius"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            },
+            {
+              "condition": "AND",
+              "key": "he_temp_sensor_index_tag",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "title": "Device Information",
+      "transformations": [],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "transparent",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "noValue": "N/A",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Agentless Management Service"
+            },
+            "properties": [
+              {
+                "id": "noValue",
+                "value": "Supported"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "from": 1,
+                      "result": {
+                        "index": 0,
+                        "text": "Not Available"
+                      },
+                      "to": 4
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green",
+                      "value": null
+                    },
+                    {
+                      "color": "#707070",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "BIOS/Hardware Health"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#7a7a7a",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 2
+                    },
+                    {
+                      "color": "semi-dark-yellow",
+                      "value": 3
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Fan Redundancy"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "Not Redundant"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "Redundant"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Fans"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Not Determined"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 2
+                    },
+                    {
+                      "color": "semi-dark-yellow",
+                      "value": 3
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Memory"
+            },
+            "properties": [
+              {
+                "id": "noValue",
+                "value": "NOT OK"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "4": {
+                        "index": 0,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-red",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 4
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Network"
+            },
+            "properties": [
+              {
+                "id": "noValue",
+                "value": "Not Available"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "2": {
+                        "index": 0,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "from": 3,
+                      "result": {
+                        "index": 1,
+                        "text": "Failed"
+                      },
+                      "to": 4
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 12,
+        "y": 1
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 18,
+          "valueSize": 20
+        },
+        "textMode": "value_and_name"
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "alias": "Agentless Management Service",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_agent_location{agent_host=\"172.30.25.1\"}",
+          "groupBy": [],
+          "legendFormat": "Agentless Management Service",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"agent_location\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "ilo_agent_location"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "BIOS/Hardware Health",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_hw_bios_condition{agent_host=\"172.30.25.1\"}",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "BIOS/Hardware Health",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"hw_bios_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "he_hw_bios_condition"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Fan Redundancy",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_fan_redundant{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Fan Redundancy",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_fan_redundant\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_fan_redundant"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Fans",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_fan_condition{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Fans",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_fan_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "he_flt_tol_fan_condition"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Memory",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_res_mem2_module_status{agent_host=\"172.30.25.1\"}==4)",
+          "hide": false,
+          "legendFormat": "Memory",
+          "query": "SELECT \"res_mem2_module_status\" FROM \"ilo_snmp\" WHERE (\"agent_host\" =~ /^$agent_host$/ AND \"res_mem2_module_status\" = 4) AND  time >= now() - 1h",
+          "range": true,
+          "rawQuery": true,
+          "refId": "E"
+        },
+        {
+          "alias": "Network",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_adapter_status{agent_host=\"172.30.25.1\"}!=1)",
+          "hide": false,
+          "legendFormat": "Network",
+          "query": "SELECT \"adapter_status\" FROM \"ilo_snmp\" WHERE (\"agent_host\" =~ /^$agent_host$/ AND \"adapter_status\" != 1) AND  time >= now() - 1h",
+          "range": true,
+          "rawQuery": true,
+          "refId": "F"
+        }
+      ],
+      "title": "Health Summary",
+      "transformations": [],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "transparent",
+            "mode": "fixed"
+          },
+          "mappings": [],
+          "noValue": "N/A",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Power"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Not Available"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "Not Redundant"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "Redundant"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Power Supplies"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "from": 2,
+                      "result": {
+                        "index": 1,
+                        "text": "Failed"
+                      },
+                      "to": 17
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Processors"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Not Available"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "from": 3,
+                      "result": {
+                        "index": 2,
+                        "text": "NOT OK"
+                      },
+                      "to": 5
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Smart Storage Energy Pack"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "from": 2,
+                      "result": {
+                        "index": 1,
+                        "text": "Failed"
+                      },
+                      "to": 15
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Storage"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Not Available"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "from": 3,
+                      "result": {
+                        "index": 2,
+                        "text": "NOT OK"
+                      },
+                      "to": 4
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Temperatures"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Not Available"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "OK"
+                      }
+                    },
+                    "type": "value"
+                  },
+                  {
+                    "options": {
+                      "from": 3,
+                      "result": {
+                        "index": 2,
+                        "text": "NOT OK"
+                      },
+                      "to": 4
+                    },
+                    "type": "range"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#707070",
+                      "value": null
+                    },
+                    {
+                      "color": "dark-green",
+                      "value": 2
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "color"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 6,
+        "x": 18,
+        "y": 1
+      },
+      "id": 8,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 18,
+          "valueSize": 20
+        },
+        "textMode": "value_and_name"
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "alias": "Power",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_power_supply_redundant{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "legendFormat": "Power",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_redundant\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_redundant"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Power Supplies",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_power_supply_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Power Supplies",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_status"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Processors",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_se_cpu_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Processors",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"se_cpu_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "se_cpu_status"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Smart Storage Energy Pack",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_sys_battery_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Smart Storage Energy Pack",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"sys_battery_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "sys_battery_status"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Storage",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_dac_condition{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Storage",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"dac_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "E",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "dac_condition"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+                {
+          "alias": "Temperatures",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_temp_sensor_condition{agent_host=\"172.30.25.1\"})",
+          "groupBy": [],
+          "hide": false,
+          "legendFormat": "Temperatures",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"temp_sensor_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "F",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "dac_condition"
+                ],
+                "type": "field"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Health Summary",
+      "transformations": [],
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "datasource": {
+        "type": "datasource",
+        "uid": "grafana"
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 10
+      },
+      "id": 14,
+      "panels": [],
+      "title": "iLO Overall Health",
+      "type": "row"
+    },
+    {
+      "alert": {
+        "alertRuleTags": {},
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                2
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "B",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                3
+              ],
+              "type": "lt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "C",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                2
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "D",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                4
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "E",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                2
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "F",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                3
+              ],
+              "type": "lt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "G",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                1
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "H",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                2
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "I",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                1
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "J",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                2
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "K",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                3
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "L",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                3
+              ],
+              "type": "lt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "L",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [],
+              "type": "no_value"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "L",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          }
+        ],
+        "executionErrorState": "keep_state",
+        "for": "1m",
+        "frequency": "1m",
+        "handler": 1,
+        "name": "iLO Overall Health alert",
+        "noDataState": "ok",
+        "notifications": [
+          {
+            "uid": "vi0tAGoVk"
+          }
+        ]
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 6,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 11
+      },
+      "id": 12,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "alias": "Agentless Management Service",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_agent_location{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": true,
+          "interval": "1m",
+          "legendFormat": "Agentless Management Service",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"agent_location\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "agent_location"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "BIOS/Hardware",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_hw_bios_condition{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "BIOS/Hardware",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"hw_bios_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "he_hw_bios_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Fan Redundancy",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_fan_redundant{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Fan Redundancy",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_fan_redundant\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_fan_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Fans",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_fan_condition{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Fans",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_fan_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_fan_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Memory",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_res_mem2_module_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Memory",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"res_mem2_module_status\") AS \"Status\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/  GROUP BY \"res_mem2_module_index\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "E",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "res_mem2_module_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Network",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_adapter_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Network",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"adapter_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "F",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "adapter_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Power",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_power_supply_redundant{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Power",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_redundant\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "G",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Power Supplies",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_flt_tol_power_supply_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Power Supplies",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "H",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Processors",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_se_cpu_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Processors",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"se_cpu_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "I",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "se_cpu_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Smart Storage Energy Pack",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_sys_battery_status{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Smart Storage Energy Pack",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"sys_battery_status\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "J",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "sys_battery_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Storage",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "avg(ilo_esxi_snmp_dac_condition{agent_host=\"172.30.25.1\"})",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Storage",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"dac_condition\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "K",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "dac_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "alias": "Temperatures",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_server_power_state{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "hide": false,
+          "interval": "1m",
+          "legendFormat": "Server Power",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"server_power_state\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "L",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "temp_sensor_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "thresholds": [
+        {
+          "colorMode": "critical",
+          "op": "gt",
+          "value": 2,
+          "visible": true
+        }
+      ],
+      "title": "iLO Overall Health",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "datasource": {
+        "type": "datasource",
+        "uid": "grafana"
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "id": 22,
+      "panels": [],
+      "title": "Power & Thermal",
+      "type": "row"
+    },
+    {
+      "alert": {
+        "alertRuleTags": {},
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                29
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "A",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "avg"
+            },
+            "type": "query"
+          }
+        ],
+        "executionErrorState": "keep_state",
+        "for": "1m",
+        "frequency": "1m",
+        "handler": 1,
+        "name": "iLO Inlet Ambient Temperature alert",
+        "noDataState": "ok",
+        "notifications": [
+          {
+            "uid": "vi0tAGoVk"
+          }
+        ]
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#fff899",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 6,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 21
+      },
+      "id": 16,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "max",
+            "mean",
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "alias": "temperature",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_ambient_temp_sensor_celsius{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "he_temp_sensor_index_tag"
+              ],
+              "type": "tag"
+            }
+          ],
+          "interval": "1m",
+          "legendFormat": "temperature",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"ambient_temp_sensor_celsius\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "temp_sensor_celsius"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            },
+            {
+              "condition": "AND",
+              "key": "he_temp_sensor_index_tag",
+              "operator": "=",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "thresholds": [
+        {
+          "colorMode": "critical",
+          "op": "gt",
+          "value": 29,
+          "visible": true
+        }
+      ],
+      "title": "Inlet Ambient Temperature",
+      "type": "timeseries"
+    },
+    {
+      "alert": {
+        "alertRuleTags": {},
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                650
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "A",
+                "1m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "avg"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                50
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "A",
+                "24h",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "percent_diff"
+            },
+            "type": "query"
+          },
+          {
+            "evaluator": {
+              "params": [
+                50
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "or"
+            },
+            "query": {
+              "params": [
+                "A",
+                "1h",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "percent_diff"
+            },
+            "type": "query"
+          }
+        ],
+        "executionErrorState": "keep_state",
+        "for": "1m",
+        "frequency": "1m",
+        "handler": 1,
+        "name": "iLO Power Meter alert",
+        "noDataState": "ok",
+        "notifications": [
+          {
+            "uid": "vi0tAGoVk"
+          }
+        ]
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#2847d1",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 6,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "watt"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 8,
+        "y": 21
+      },
+      "id": 18,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "max",
+            "mean",
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "alias": "Current Reading",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_powermeter_current_reading{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            }
+          ],
+          "interval": "1m",
+          "legendFormat": "Current Reading",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"powermeter_current_reading\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "powermeter_current_reading"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "thresholds": [
+        {
+          "colorMode": "critical",
+          "op": "gt",
+          "value": 650,
+          "visible": true
+        }
+      ],
+      "title": "Power Meter",
+      "type": "timeseries"
+    },
+    {
+      "alert": {
+        "alertRuleTags": {},
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                1
+              ],
+              "type": "lt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "A",
+                "5m",
+                "now"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "avg"
+            },
+            "type": "query"
+          }
+        ],
+        "executionErrorState": "keep_state",
+        "for": "1m",
+        "frequency": "1m",
+        "handler": 1,
+        "name": "iLO Power Supply Main Voltage alert",
+        "noDataState": "ok",
+        "notifications": [
+          {
+            "uid": "vi0tAGoVk"
+          }
+        ]
+      },
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 6,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "volt"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 21
+      },
+      "id": 20,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "max",
+            "mean",
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "alias": "Power Supply: $tag_flt_tol_power_supply_bay_num_tag",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_flt_tol_power_supply_main_voltage{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "flt_tol_power_supply_bay_num_tag"
+              ],
+              "type": "tag"
+            }
+          ],
+          "interval": "1m",
+          "legendFormat": "Power Supply: {{flt_tol_power_supply_bay_num_tag}}",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_main_voltage\") FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m), \"flt_tol_power_supply_bay_num_tag\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_main_voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "thresholds": [
+        {
+          "colorMode": "critical",
+          "op": "lt",
+          "value": 1,
+          "visible": true
+        }
+      ],
+      "title": "Power Supply Main Voltage",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "datasource": {
+        "type": "datasource",
+        "uid": "grafana"
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "id": 26,
+      "panels": [],
+      "title": "Sensors' Detailed Status",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Agent Location"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "Host OS Agent"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "Firmware Agent"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "Remote Insight PCI Firmware Agent"
+                      },
+                      "4": {
+                        "index": 3,
+                        "text": "Rack Enclosure Firmware Agent"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 8,
+        "x": 0,
+        "y": 29
+      },
+      "id": 24,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_agent_location{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "legendFormat": "Agent Location",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"agent_location\") AS \"Agent Location\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "ilo_agent_location"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "'$agent_host'"
+            }
+          ]
+        }
+      ],
+      "title": "iLO Agent Location",
+      "transformations": [],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Condition"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-green",
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "color": "dark-orange",
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 304
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 8,
+        "y": 29
+      },
+      "id": 35,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_dac_condition{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "legendFormat": "__auto",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"dac_condition\") AS \"Condition\", \"dac_index\" AS \"Index\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "dac_index"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Index"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "dac_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Condition"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Storage",
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Value": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "dac_index": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Value (lastNotNull)": "Condition",
+              "dac_index": "Index"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "dark-green",
+                        "index": 0,
+                        "text": "No Error"
+                      },
+                      "2": {
+                        "color": "dark-red",
+                        "index": 1,
+                        "text": "General Failure"
+                      },
+                      "3": {
+                        "color": "dark-red",
+                        "index": 2,
+                        "text": "Shutdown High Resistance"
+                      },
+                      "4": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "Shutdown Low Voltage"
+                      },
+                      "5": {
+                        "color": "dark-red",
+                        "index": 4,
+                        "text": "Shutdown Short Circuit"
+                      },
+                      "6": {
+                        "color": "dark-red",
+                        "index": 5,
+                        "text": "Shutdown Charge Timeout"
+                      },
+                      "7": {
+                        "color": "dark-red",
+                        "index": 6,
+                        "text": "Shutdown Over Temperature"
+                      },
+                      "8": {
+                        "color": "dark-red",
+                        "index": 7,
+                        "text": "Shutdown Discharge Min Voltage"
+                      },
+                      "9": {
+                        "color": "dark-red",
+                        "index": 8,
+                        "text": "Shutdown Discharge Current"
+                      },
+                      "10": {
+                        "color": "dark-red",
+                        "index": 9,
+                        "text": "Shutdown Load Count High"
+                      },
+                      "11": {
+                        "color": "dark-red",
+                        "index": 10,
+                        "text": "Shutdown Enable Pin"
+                      },
+                      "12": {
+                        "color": "dark-red",
+                        "index": 11,
+                        "text": "Shutdown Over Current"
+                      },
+                      "13": {
+                        "color": "dark-red",
+                        "index": 12,
+                        "text": "Shutdown Permanent Failure"
+                      },
+                      "14": {
+                        "color": "dark-red",
+                        "index": 13,
+                        "text": "Shutdown Backup Time Exceeded"
+                      },
+                      "15": {
+                        "color": "dark-red",
+                        "index": 14,
+                        "text": "Predictive Failure"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 8,
+        "x": 16,
+        "y": 29
+      },
+      "id": 32,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_sys_battery_status{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"sys_battery_status\") AS \"Status\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY \"sys_battery_index\", time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "sys_battery_index"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Index"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "sys_battery_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Smart Storage Energy Pack",
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Condition": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Status": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last_1": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "sys_battery_index": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Status (lastNotNull)": "Status",
+              "Value": "Status",
+              "sys_battery_index": "Index"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Condition"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-green",
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "color": "dark-orange",
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 8,
+        "x": 0,
+        "y": 32
+      },
+      "id": 27,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_hw_bios_condition{agent_host=\"172.30.25.1\"}",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "legendFormat": "Condition",
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"hw_bios_condition\") AS \"Condition\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY time(1m)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "hw_bios_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "BIOS/Hardware",
+      "transformations": [],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "filterable": false,
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Redundancy"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-red",
+                        "index": 1,
+                        "text": "Not Redundant"
+                      },
+                      "3": {
+                        "color": "dark-green",
+                        "index": 2,
+                        "text": "Redundant"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "index": 0,
+                        "text": "No Error"
+                      },
+                      "2": {
+                        "index": 1,
+                        "text": "General Failure"
+                      },
+                      "3": {
+                        "index": 2,
+                        "text": "BIST Failure"
+                      },
+                      "4": {
+                        "index": 3,
+                        "text": "Fan Failure"
+                      },
+                      "5": {
+                        "index": 4,
+                        "text": "Temp Failure"
+                      },
+                      "6": {
+                        "index": 5,
+                        "text": "Interlock Open"
+                      },
+                      "7": {
+                        "index": 6,
+                        "text": "EPROM Failed"
+                      },
+                      "8": {
+                        "index": 7,
+                        "text": "VREF Failed"
+                      },
+                      "9": {
+                        "index": 8,
+                        "text": "DAC Failed"
+                      },
+                      "10": {
+                        "index": 9,
+                        "text": "RAM Test Failed"
+                      },
+                      "11": {
+                        "index": 10,
+                        "text": "Voltage Channel Failed"
+                      },
+                      "12": {
+                        "index": 11,
+                        "text": "ORring Diode Failed"
+                      },
+                      "13": {
+                        "index": 12,
+                        "text": "Brown Out"
+                      },
+                      "14": {
+                        "index": 13,
+                        "text": "Give Up On Startup"
+                      },
+                      "15": {
+                        "index": 14,
+                        "text": "NVRAM Invalid"
+                      },
+                      "16": {
+                        "index": 15,
+                        "text": "Calibration Table Invalid"
+                      },
+                      "17": {
+                        "index": 16,
+                        "text": "No Power Input"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "dark-green"
+                    },
+                    {
+                      "color": "dark-red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 232
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Main Voltage"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "volt"
+              },
+              {
+                "id": "custom.width",
+                "value": 281
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Bay Number"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 175
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 0,
+        "y": 35
+      },
+      "id": 29,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Bay Number"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_flt_tol_power_supply_main_voltage{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "he_flt_tol_power_supply_bay_num_tag"
+              ],
+              "type": "tag"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_main_voltage\") AS \"Main Voltage\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY \"flt_tol_power_supply_bay_num_tag\", time(1m) FILL(null)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "he_flt_tol_power_supply_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Redundancy"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "he_flt_tol_power_supply_main_voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Main Voltage"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_flt_tol_power_supply_status{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "he_flt_tol_power_supply_bay_num_tag"
+              ],
+              "type": "tag"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_status\") AS \"Status\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY \"flt_tol_power_supply_bay_num_tag\", time(1m) FILL(null)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "he_flt_tol_power_supply_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Redundancy"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "he_flt_tol_power_supply_main_voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Main Voltage"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_flt_tol_power_supply_redundant{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "he_flt_tol_power_supply_bay_num_tag"
+              ],
+              "type": "tag"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_power_supply_redundant\") AS \"Redundancy\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY \"flt_tol_power_supply_bay_num_tag\", time(1m) FILL(null)",
+          "range": true,
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Redundancy"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "flt_tol_power_supply_main_voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Main Voltage"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Power Redundancy",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Main Voltage": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Redundancy": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Status": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Value #A": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value #B": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value #C": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "flt_tol_power_supply_bay_num_tag": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "he_flt_tol_power_supply_bay_num_tag": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {
+              "Main Voltage (lastNotNull)": 1,
+              "Redundancy (lastNotNull)": 3,
+              "Status (lastNotNull)": 2,
+              "he_flt_tol_power_supply_bay_num_tag": 0
+            },
+            "renameByName": {
+              "Main Voltage (lastNotNull)": "Main Voltage",
+              "Redundancy (lastNotNull)": "Redundancy",
+              "Status (lastNotNull)": "Status",
+              "Value #A (lastNotNull)": "Main Voltage",
+              "Value #B (lastNotNull)": "Status",
+              "Value #C (lastNotNull)": "Redundancy",
+              "flt_tol_power_supply_bay_num_tag": "Bay Number",
+              "flt_tol_power_supply_bay_num_tag": "Bay Number"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-green",
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "color": "dark-orange",
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 12,
+        "x": 12,
+        "y": 35
+      },
+      "id": 31,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_se_cpu_status{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"se_cpu_status\") AS \"Status\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ GROUP BY \"se_cpu_unit_index\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "se_cpu_unit_index"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Index"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "se_cpu_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Processors",
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Condition": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Status": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last_1": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "se_cpu_unit_index": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Status (lastNotNull)": "Status",
+              "Value (lastNotNull)": "Status",
+              "se_cpu_unit_index": "Index"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Unknown"
+                      },
+                      "2": {
+                        "color": "dark-green",
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "color": "dark-red",
+                        "index": 2,
+                        "text": "General Failure"
+                      },
+                      "4": {
+                        "color": "dark-orange",
+                        "index": 3,
+                        "text": "Link Failure (Check Cable)"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 167
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "adapter_index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Name"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 408
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 40
+      },
+      "id": 34,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_adapter_status{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "adapter_index"
+              ],
+              "type": "tag"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"adapter_status\") AS \"Status\", last(\"adapter_name\") AS \"Name\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/  GROUP BY \"adapter_index\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "adapter_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "adapter_name"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Name"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Network Adapters",
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Value": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "adapter_index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "adapter_name": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Name": 2,
+              "Status": 3,
+              "Time": 0,
+              "adapter_index": 1
+            },
+            "renameByName": {
+              "Value (lastNotNull)": "Status",
+              "adapter_index": "Index",
+              "adapter_name": "Name"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Redundancy"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-red",
+                        "index": 1,
+                        "text": "Not Redundant"
+                      },
+                      "3": {
+                        "color": "dark-green",
+                        "index": 2,
+                        "text": "Redundant"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 375
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Condition"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-green",
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "color": "dark-orange",
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              },
+              {
+                "id": "custom.width",
+                "value": 193
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 87
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 40
+      },
+      "id": 28,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_flt_tol_fan_redundant{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_fan_redundant\") AS \"Redundancy\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ GROUP BY \"flt_tol_fan_index\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_fan_index"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Index"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "flt_tol_fan_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Redundancy"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "flt_tol_fan_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Condition"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_flt_tol_fan_condition{agent_host=\"172.30.25.1\"}",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"flt_tol_fan_condition\") AS \"Condition\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ GROUP BY \"flt_tol_fan_index\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "flt_tol_fan_index"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Index"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "flt_tol_fan_redundant"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Redundancy"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "flt_tol_fan_condition"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Condition"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Fans",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Condition": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Redundancy": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Value #A": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value #B": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "flt_tol_fan_index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last_1": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Condition (lastNotNull)": "Condition",
+              "Redundancy (lastNotNull)": "Redundancy",
+              "Value #A (lastNotNull)": "Redundancy",
+              "Value #B (lastNotNull)": "Condition",
+              "flt_tol_fan_index": "Index"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Condition"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-green",
+                        "index": 1,
+                        "text": "OK"
+                      },
+                      "3": {
+                        "color": "dark-orange",
+                        "index": 2,
+                        "text": "Degraded"
+                      },
+                      "4": {
+                        "color": "dark-red",
+                        "index": 3,
+                        "text": "Failed"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10, 
+        "w": 12, 
+        "x": 0,  
+        "y": 50 
+      },
+      "id": 36, 
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": ["sum"],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": ["$__interval"],
+              "type": "time"
+            },
+            {
+              "params": ["null"],
+              "type": "fill"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"temp_sensor_condition\") AS \"Condition\", \"temp_sensor_index_tag\" AS \"Index\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/ AND time >= now() - 1h GROUP BY \"temp_sensor_index_tag\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": ["temp_sensor_index_tag"],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": ["Index"],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": ["temp_sensor_condition"],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": ["Condition"],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Temperature Sensors",
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Condition": {
+                "aggregations": ["lastNotNull"],
+                "operation": "aggregate"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Condition (lastNotNull)": "Condition",
+              "temp_sensor_index_tag": "Index"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_TELEGRAF_ILO}"
+      },
+      "description": "Excluding \"Other\" and \"Not Present\" Statuses",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "left",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "dark-green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "1": {
+                        "color": "#3b3939",
+                        "index": 0,
+                        "text": "Other"
+                      },
+                      "2": {
+                        "color": "dark-red",
+                        "index": 1,
+                        "text": "Not Present"
+                      },
+                      "3": {
+                        "color": "dark-green",
+                        "index": 2,
+                        "text": "Present"
+                      },
+                      "4": {
+                        "color": "dark-green",
+                        "index": 3,
+                        "text": "Good"
+                      },
+                      "5": {
+                        "color": "semi-dark-yellow",
+                        "index": 4,
+                        "text": "Added (Not In Use)"
+                      },
+                      "6": {
+                        "color": "semi-dark-yellow",
+                        "index": 5,
+                        "text": "Upgraded (Not In Use)"
+                      },
+                      "7": {
+                        "color": "dark-red",
+                        "index": 6,
+                        "text": "Missing"
+                      },
+                      "8": {
+                        "color": "dark-red",
+                        "index": 7,
+                        "text": "Does Not Match"
+                      },
+                      "9": {
+                        "color": "dark-red",
+                        "index": 8,
+                        "text": "Not Supported"
+                      },
+                      "10": {
+                        "color": "dark-red",
+                        "index": 9,
+                        "text": "Bad Config"
+                      },
+                      "11": {
+                        "color": "dark-orange",
+                        "index": 10,
+                        "text": "Degraded"
+                      },
+                      "12": {
+                        "color": "dark-green",
+                        "index": 11,
+                        "text": "Spare"
+                      },
+                      "13": {
+                        "color": "semi-dark-yellow",
+                        "index": 12,
+                        "text": "Partialy Used"
+                      },
+                      "14": {
+                        "color": "dark-red",
+                        "index": 13,
+                        "text": "Config Error"
+                      },
+                      "15": {
+                        "color": "dark-red",
+                        "index": 14,
+                        "text": "Training Failure"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "color-background"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Index"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 167
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 50
+      },
+      "id": 30,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Index"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.14",
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_TELEGRAF_ILO}"
+          },
+          "editorMode": "code",
+          "expr": "ilo_esxi_snmp_res_mem2_module_status{agent_host=\"172.30.25.1\"} > 2",
+          "format": "table",
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "ilo_snmp",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"res_mem2_module_status\") AS \"Status\" FROM \"ilo_snmp\" WHERE \"agent_host\" =~ /^$agent_host$/  GROUP BY \"res_mem2_module_index\"",
+          "range": true,
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "table",
+          "select": [
+            [
+              {
+                "params": [
+                  "res_mem2_module_index"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Index"
+                ],
+                "type": "alias"
+              }
+            ],
+            [
+              {
+                "params": [
+                  "res_mem2_module_status"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  "Status"
+                ],
+                "type": "alias"
+              }
+            ]
+          ],
+          "tags": [
+            {
+              "key": "agent_host",
+              "operator": "=",
+              "value": "172.30.25.1"
+            }
+          ]
+        }
+      ],
+      "title": "Memory",
+      "transformations": [
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "Condition": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "Status": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "Value": {
+                "aggregations": [
+                  "lastNotNull"
+                ],
+                "operation": "aggregate"
+              },
+              "index": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "last_1": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "redundancy": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "res_mem2_module_index": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Status (lastNotNull)": "Status",
+              "Value (lastNotNull)": "Status",
+              "res_mem2_module_index": "Index"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": [
+    "iLO",
+    "snmp"
+  ],
+  "templating": {
+    "list": [
+    {
+      "name": "agent_host",
+      "label": "Servidor",
+      "type": "query",
+      "query": "SHOW TAG VALUES FROM \"ilo_snmp\" WITH KEY = \"agent_host\"",
+      "datasource": "${DS_TELEGRAF_ILO}",
+      "refresh": 1,
+      "includeAll": true,
+      "multi": true,
+      "sort": 1,
+      "allValue": ".*",
+      "regex": "/.*/",
+      "current": {
+        "text": "All",
+        "value": "$__all"
+      }      
+    }
+  ]
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "iLO SNMP",
+  "uid": "ilo",
+  "version": 1,
+  "weekStart": "",
+  "gnetId": 18841,
+  "description": "A dashboard for visualizing collected HP iLO data from the server's SNMP port using Telegraf."
+}
